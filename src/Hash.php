@@ -14,7 +14,7 @@
 namespace FireHub\Runtime;
 
 use FireHub\Core\Boundary\Runtime\NativeRuntime;
-use FireHub\Runtime\Hash\Algorithm;
+use FireHub\Core\Meta\Enum\Hash\Algorithm;
 use FireHub\Runtime\Exception\ {
     EmptyHashKeyException, HashByteLengthException, HashIterationException
 };
@@ -50,7 +50,7 @@ final readonly class Hash extends NativeRuntime {
      * ### Generates a hash value
      * @since 1.0.0
      *
-     * @param \FireHub\Runtime\Hash\Algorithm $algorithm <p>
+     * @param \FireHub\Core\Meta\Enum\Hash\Algorithm $algorithm <p>
      * The hashing algorithm to use.
      * </p>
      * @param string $data <p>
@@ -76,7 +76,7 @@ final readonly class Hash extends NativeRuntime {
      * ### Generate a hash value using the contents of a given file
      * @since 1.0.0
      *
-     * @param \FireHub\Runtime\Hash\Algorithm $algorithm <p>
+     * @param \FireHub\Core\Meta\Enum\Hash\Algorithm $algorithm <p>
      * The hashing algorithm to use.
      * </p>
      * @param string $data <p>
@@ -116,7 +116,7 @@ final readonly class Hash extends NativeRuntime {
      * ### Generate a keyed hash value using the HMAC method
      * @since 1.0.0
      *
-     * @param \FireHub\Runtime\Hash\Algorithm $algorithm <p>
+     * @param \FireHub\Core\Meta\Enum\Hash\Algorithm $algorithm <p>
      * The hashing algorithm to use.
      * </p>
      * @param string $data <p>
@@ -142,7 +142,7 @@ final readonly class Hash extends NativeRuntime {
      * ### Generate a keyed hash value using the HMAC method
      * @since 1.0.0
      *
-     * @param \FireHub\Runtime\Hash\Algorithm $algorithm <p>
+     * @param \FireHub\Core\Meta\Enum\Hash\Algorithm $algorithm <p>
      * The hashing algorithm to use.
      * </p>
      * @param string $data <p>
@@ -201,7 +201,7 @@ final readonly class Hash extends NativeRuntime {
      * ### Generate a HKDF key derivation of a supplied key input
      * @since 1.0.0
      *
-     * @param \FireHub\Runtime\Hash\Algorithm $algorithm <p>
+     * @param \FireHub\Core\Meta\Enum\Hash\Algorithm $algorithm <p>
      * The hashing algorithm to use.
      * </p>
      * @param non-empty-string $key <p>
@@ -251,7 +251,7 @@ final readonly class Hash extends NativeRuntime {
      * and output length.
      * @since 1.0.0
      *
-     * @param \FireHub\Runtime\Hash\Algorithm $algorithm <p>
+     * @param \FireHub\Core\Meta\Enum\Hash\Algorithm $algorithm <p>
      * The hashing algorithm to use.
      * </p>
      * @param string $password <p>
@@ -306,7 +306,7 @@ final readonly class Hash extends NativeRuntime {
      * ### Initializes an incremental hashing context
      * @since 1.0.0
      *
-     * @param \FireHub\Runtime\Hash\Algorithm $algorithm
+     * @param \FireHub\Core\Meta\Enum\Hash\Algorithm $algorithm
      * Hashing algorithm.
      *
      * @return HashContext Initialized hashing context.
