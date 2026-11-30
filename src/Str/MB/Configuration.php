@@ -45,13 +45,13 @@ final readonly class Configuration extends NativeRuntime {
      *
      * @throws \FireHub\Runtime\Exception\InvalidEncodingException If the current runtime encoding is not supported by FireHub.
      *
-     * @return ($encoding is null ? \FireHub\Core\Type\Str\Encoding : true) If encoding is set, then
-     * returns true.
+     * @return ($encoding is null ? \FireHub\Core\Type\Str\Encoding : true) If encoding is set, then returns true.
      * In this case, the character encoding for multibyte regex is NOT changed.
      * If encoding is omitted, then the current character encoding name is returned.
      */
     public static function encoding (?Encoding $encoding = null):true|Encoding {
 
+        /** @var true|\FireHub\Core\Type\Str\Encoding */
         return $encoding !== null
             ? mb_internal_encoding($encoding->value)
             : (($new_encoding = Encoding::tryFrom($internal_encoding = mb_internal_encoding())) !== null

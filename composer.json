@@ -8,6 +8,7 @@
   "require": {
     "php": "^8.5",
     "ext-mbstring": "*",
+    "ext-fileinfo": "*",
 
     "the-firehub-project/core-standard": "dev-develop"
   },
