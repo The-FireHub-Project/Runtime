@@ -5,10 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+# [[v0.6.4](https://github.com/The-FireHub-Project/Runtime/compare/v0.6.3...v0.6.4)] – 2026-11-30
+
+### Added
+* Move hash algorithm enum to `Core` by @dieselxxx
+
 # [[v0.6.3](https://github.com/The-FireHub-Project/Runtime/compare/v0.6.2...v0.6.3)] – 2026-11-30
 
 ### Added
-* Fix `File::write` handling for zero-byte writes by @dieselxxx
+* Add native Fileinfo utilities in Runtime by @dieselxxx
 
 # [[v0.6.2](https://github.com/The-FireHub-Project/Runtime/compare/v0.6.1...v0.6.2)] – 2026-11-26
 
