@@ -11,15 +11,28 @@
  * @package Runtime
  */
 
-namespace FireHub\Runtime\Json\Flag;
+namespace FireHub\Runtime\Json;
+
+use const JSON_ERROR_CTRL_CHAR;
+use const JSON_ERROR_DEPTH;
+use const JSON_ERROR_INF_OR_NAN;
+use const JSON_ERROR_INVALID_PROPERTY_NAME;
+use const JSON_ERROR_NON_BACKED_ENUM;
+use const JSON_ERROR_NONE;
+use const JSON_ERROR_RECURSION;
+use const JSON_ERROR_STATE_MISMATCH;
+use const JSON_ERROR_SYNTAX;
+use const JSON_ERROR_UNSUPPORTED_TYPE;
+use const JSON_ERROR_UTF8;
+use const JSON_ERROR_UTF16;
 
 /**
  * ### PHP Runtime JSON Error Codes
  *
- * Provides JSON error codes returned by native PHP JSON processing functions while preserving native runtime behavior.
+ * Represents individual error states reported by native PHP JSON processing functions.
  *
- * This enum exposes JSON error states through a consistent FireHub Runtime API without altering PHP JSON error
- * handling semantics.
+ * Unlike JSON configuration flags, error codes are mutually exclusive values and cannot be combined using
+ * bitwise operators.
  * @since 1.0.0
  */
 enum Error:int {
@@ -28,72 +41,74 @@ enum Error:int {
      * ### No error has occurred
      * @since 1.0.0
      */
-    case ERROR_NONE = 0;
+    case NONE = JSON_ERROR_NONE;
 
     /**
      * ### The maximum stack depth has been exceeded
      * @since 1.0.0
      */
-    case ERROR_DEPTH = 1;
+    case DEPTH = JSON_ERROR_DEPTH;
 
     /**
-     * ### Occurs with underflow or with the mode mismatch
+     * ### An invalid or mismatched JSON structure was encountered
      * @since 1.0.0
      */
-    case ERROR_STATE_MISMATCH = 2;
+    case STATE_MISMATCH = JSON_ERROR_STATE_MISMATCH;
 
     /**
-     * ### Control character error, possibly incorrectly encoded
+     * ### An invalid control character was encountered
      * @since 1.0.0
      */
-    case ERROR_CTRL_CHAR = 3;
+    case CTRL_CHAR = JSON_ERROR_CTRL_CHAR;
 
     /**
-     * ### Syntax error
+     * ### A JSON syntax error has occurred
      * @since 1.0.0
      */
-    case ERROR_SYNTAX = 4;
+    case SYNTAX = JSON_ERROR_SYNTAX;
 
     /**
-     * ### Malformed UTF-8 characters, possibly incorrectly encoded
+     * ### Malformed UTF-8 characters were encountered
      * @since 1.0.0
      */
-    case ERROR_UTF8 = 5;
+    case UTF8 = JSON_ERROR_UTF8;
 
     /**
-     * ### The object or array passed to json_encode() include recursive references and can't be encoded
+     * ### A recursive reference was encountered during JSON encoding
      * @since 1.0.0
      */
-    case ERROR_RECURSION = 6;
+    case RECURSION = JSON_ERROR_RECURSION;
 
     /**
-     * ### The value passed to json_encode() includes either NAN or INF
+     * ### An infinite or NaN floating-point value was encountered during JSON encoding
      * @since 1.0.0
      */
-    case ERROR_INF_OR_NAN = 7;
+    case INF_OR_NAN = JSON_ERROR_INF_OR_NAN;
 
     /**
-     * ### A value of an unsupported type was given to json_encode(), such as a resource
+     * ### A value of an unsupported type was encountered during JSON encoding
      * @since 1.0.0
      */
-    case ERROR_UNSUPPORTED_TYPE = 8;
+    case UNSUPPORTED_TYPE = JSON_ERROR_UNSUPPORTED_TYPE;
 
     /**
-     * ### A key starting with \u0000 character was in the string passed to json_decode() when decoding a JSON object into a PHP object
+     * ### An invalid property name was encountered during JSON object decoding
+     *
+     * The property name begins with a null character.
      * @since 1.0.0
      */
-    case ERROR_INVALID_PROPERTY_NAME = 9;
+    case INVALID_PROPERTY_NAME = JSON_ERROR_INVALID_PROPERTY_NAME;
 
     /**
-     * ### Single unpaired UTF-16 surrogate in Unicode escape contained in the JSON string passed to json_decode()
+     * ### An unpaired UTF-16 surrogate was encountered in a JSON Unicode escape sequence
      * @since 1.0.0
      */
-    case ERROR_UTF16 = 10;
+    case UTF16 = JSON_ERROR_UTF16;
 
     /**
-     * ### The value passed to json_encode() includes a non-backed enum which can't be serialized
+     * ### A non-backed enum was encountered during JSON encoding
      * @since 1.0.0
      */
-    case ERROR_NON_BACKED_ENUM = 11;
+    case NON_BACKED_ENUM = JSON_ERROR_NON_BACKED_ENUM;
 
 }
