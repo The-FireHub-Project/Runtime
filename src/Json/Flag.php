@@ -13,11 +13,14 @@
 
 namespace FireHub\Runtime\Json;
 
+use const JSON_INVALID_UTF8_IGNORE;
+use const JSON_INVALID_UTF8_SUBSTITUTE;
+use const JSON_THROW_ON_ERROR;
+
 /**
  * ### PHP Runtime JSON Flags
  *
- * Provides common JSON flags shared across native PHP JSON processing functions, including encoding, decoding, and
- * validation operations while preserving native runtime behavior.
+ * Provides common JSON flags shared across native PHP JSON encoding and decoding functions.
  *
  * This enum exposes reusable JSON configuration flags through a consistent FireHub Runtime API without altering PHP
  * JSON semantics.
@@ -26,21 +29,21 @@ namespace FireHub\Runtime\Json;
 enum Flag:int {
 
     /**
-     * ### Ignore invalid UTF-8 characters
+     * ### Ignores invalid UTF-8 characters
      * @since 1.0.0
      */
-    case INVALID_UTF8_IGNORE = 1048576;
+    case INVALID_UTF8_IGNORE = JSON_INVALID_UTF8_IGNORE;
 
     /**
-     * ### Convert invalid UTF-8 characters to \0xfffd (Unicode Character 'REPLACEMENT CHARACTER')
+     * ### Replaces invalid UTF-8 characters with the Unicode replacement character U+FFFD
      * @since 1.0.0
      */
-    case INVALID_UTF8_SUBSTITUTE = 2097152;
+    case INVALID_UTF8_SUBSTITUTE = JSON_INVALID_UTF8_SUBSTITUTE;
 
     /**
-     * ### Throws JsonException if an error occurs instead of setting the global error state
+     * ### Throws JsonException instead of setting the global JSON error state
      * @since 1.0.0
      */
-    case THROW_ON_ERROR = 4194304;
+    case THROW_ON_ERROR = JSON_THROW_ON_ERROR;
 
 }

@@ -13,6 +13,19 @@
 
 namespace FireHub\Runtime\Json\Flag;
 
+use const JSON_FORCE_OBJECT;
+use const JSON_HEX_AMP;
+use const JSON_HEX_APOS;
+use const JSON_HEX_QUOT;
+use const JSON_HEX_TAG;
+use const JSON_NUMERIC_CHECK;
+use const JSON_PARTIAL_OUTPUT_ON_ERROR;
+use const JSON_PRESERVE_ZERO_FRACTION;
+use const JSON_PRETTY_PRINT;
+use const JSON_UNESCAPED_LINE_TERMINATORS;
+use const JSON_UNESCAPED_SLASHES;
+use const JSON_UNESCAPED_UNICODE;
+
 /**
  * ### PHP Runtime JSON Encoding Flags
  *
@@ -28,72 +41,74 @@ enum Encode:int {
      * ### All < and > are converted to \u003C and \u003E
      * @since 1.0.0
      */
-    case HEX_TAG = 1;
+    case HEX_TAG = JSON_HEX_TAG;
 
     /**
      * ### All & are converted to \u0026
      * @since 1.0.0
      */
-    case HEX_AMP = 2;
+    case HEX_AMP = JSON_HEX_AMP;
 
     /**
      * ### All ' are converted to \u0027
      * @since 1.0.0
      */
-    case HEX_APOS = 3;
+    case HEX_APOS = JSON_HEX_APOS;
 
     /**
      * ### All " are converted to \u0022
      * @since 1.0.0
      */
-    case HEX_QUOT = 8;
+    case HEX_QUOT = JSON_HEX_QUOT;
 
     /**
      * ### Outputs an object rather than an array when a non-associative array is used
      * @since 1.0.0
      */
-    case FORCE_OBJECT = 16;
+    case FORCE_OBJECT = JSON_FORCE_OBJECT;
 
     /**
      * ### Encodes numeric strings as numbers
      * @since 1.0.0
      */
-    case NUMERIC_CHECK = 32;
+    case NUMERIC_CHECK = JSON_NUMERIC_CHECK;
 
     /**
-     * ### Don't escape /
+     * ### Does not escape forward slashes
      * @since 1.0.0
      */
-    case UNESCAPED_SLASHES = 64;
+    case UNESCAPED_SLASHES = JSON_UNESCAPED_SLASHES;
 
     /**
-     * ### Use whitespace in returned data to format it
+     * ### Uses whitespace in returned data to format it
      * @since 1.0.0
      */
-    case PRETTY_PRINT = 128;
+    case PRETTY_PRINT = JSON_PRETTY_PRINT;
 
     /**
-     * ### Encode multibyte Unicode characters literally (default is to escape as \uXXXX)
+     * ### Encodes multibyte Unicode characters literally instead of escaping them as \uXXXX
      * @since 1.0.0
      */
-    case UNESCAPED_UNICODE = 256;
+    case UNESCAPED_UNICODE = JSON_UNESCAPED_UNICODE;
 
     /**
-     * ### Substitute some un-encodable values instead of failing
+     * ### Substitutes some unencodable values instead of failing
+     *
+     * Takes precedence over the THROW_ON_ERROR flag.
      * @since 1.0.0
      */
-    case PARTIAL_OUTPUT_ON_ERROR = 512;
+    case PARTIAL_OUTPUT_ON_ERROR = JSON_PARTIAL_OUTPUT_ON_ERROR;
 
     /**
-     * ### Ensures that float values are always encoded as a float value
+     * ### Preserves the fractional part of floating-point values
      * @since 1.0.0
      */
-    case PRESERVE_ZERO_FRACTION = 1024;
+    case PRESERVE_ZERO_FRACTION = JSON_PRESERVE_ZERO_FRACTION;
 
     /**
-     * ### The line terminators are kept unescaped when UNESCAPED_UNICODE is supplied
+     * ### Keeps line terminators unescaped when UNESCAPED_UNICODE is supplied
      * @since 1.0.0
      */
-    case UNESCAPED_LINE_TERMINATORS = 2048;
+    case UNESCAPED_LINE_TERMINATORS = JSON_UNESCAPED_LINE_TERMINATORS;
 
 }

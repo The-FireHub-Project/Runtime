@@ -13,6 +13,8 @@
 
 namespace FireHub\Runtime\Json\Flag;
 
+use const JSON_INVALID_UTF8_IGNORE;
+
 /**
  * ### PHP Runtime JSON Validation Flags
  *
@@ -26,9 +28,9 @@ namespace FireHub\Runtime\Json\Flag;
 enum Validate:int {
 
     /**
-     * ### Ignore invalid UTF-8 characters
+     * ### Ignores invalid UTF-8 characters
      * @since 1.0.0
      */
-    case INVALID_UTF8_IGNORE = 1048576;
+    case INVALID_UTF8_IGNORE = JSON_INVALID_UTF8_IGNORE;
 
 }

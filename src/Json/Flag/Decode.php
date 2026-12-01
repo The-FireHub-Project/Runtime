@@ -13,6 +13,9 @@
 
 namespace FireHub\Runtime\Json\Flag;
 
+use const JSON_BIGINT_AS_STRING;
+use const JSON_OBJECT_AS_ARRAY;
+
 /**
  * ### PHP Runtime JSON Decoding Flags
  *
@@ -25,15 +28,17 @@ namespace FireHub\Runtime\Json\Flag;
 enum Decode:int {
 
     /**
-     * ### Decodes JSON objects as a PHP array
+     * ### Decodes JSON objects as PHP associative arrays
+     *
+     * Used when the associative parameter is null.
      * @since 1.0.0
      */
-    case OBJECT_AS_ARRAY = 1;
+    case OBJECT_AS_ARRAY = JSON_OBJECT_AS_ARRAY;
 
     /**
      * ### Decodes large integers as their original string value
      * @since 1.0.0
      */
-    case BIGINT_AS_STRING = 2;
+    case BIGINT_AS_STRING = JSON_BIGINT_AS_STRING;
 
 }
