@@ -41,9 +41,6 @@ final readonly class Func extends NativeRuntime {
      * The function name.
      * </p>
      *
-     * @phpstan-assert-if-true callable-string $name
-     * @phpstan-assert-if-false !callable-string $name
-     *
      * @return bool True if the interface exists, false otherwise.
      *
      * @note This function will return false for constructs, such as include_once and echo.
