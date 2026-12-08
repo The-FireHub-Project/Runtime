@@ -13,10 +13,15 @@
     "the-firehub-project/core-standard": "dev-develop"
   },
   "require-dev": {
+    "ext-zlib": "*",
+
     "phpstan/phpstan": "^2.0",
     "the-firehub-project/phpstan-rules": "dev-develop",
 
     "the-firehub-project/testing": "dev-develop"
+  },
+  "suggest": {
+    "ext-zlib": "Enables GZIP, Zlib, and raw DEFLATE compression and decompression."
   },
   "minimum-stability": "stable",
   "autoload": {

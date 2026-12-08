@@ -77,6 +77,7 @@ final readonly class Casing extends NativeRuntime {
      */
     public static function toTitle (string $string):string {
 
+        /** @var ($string is empty ? '' : non-falsy-string) */
         return ucwords($string);
 
     }
@@ -93,6 +94,7 @@ final readonly class Casing extends NativeRuntime {
      */
     public static function capitalize (string $string):string {
 
+        /** @var ($string is empty ? '' : non-falsy-string) */
         return ucfirst($string);
 
     }
@@ -112,6 +114,7 @@ final readonly class Casing extends NativeRuntime {
      */
     public static function uncapitalize (string $string):string {
 
+        /** @var ($string is empty ? '' : non-falsy-string) */
         return lcfirst($string);
 
     }

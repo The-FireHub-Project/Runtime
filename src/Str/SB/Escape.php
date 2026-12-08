@@ -51,6 +51,7 @@ final readonly class Escape extends NativeRuntime {
      */
     public static function addSlashes (string $string):string {
 
+        /** @var ($string is empty ? '' : non-falsy-string) */
         return addslashes($string);
 
     }

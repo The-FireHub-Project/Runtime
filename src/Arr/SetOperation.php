@@ -255,8 +255,8 @@ final readonly class SetOperation extends NativeRuntime {
      * not an internal function.
      * @since 1.0.0
      *
-     * @template TArray of array<array-key, mixed>
-     * @template TCompareArray of array<array-key, mixed>
+     * @template TArray of array<array-key, null|scalar>
+     * @template TCompareArray of array<array-key, null|scalar>
      *
      * @param TArray $array <p>
      * The array to compare from.
@@ -517,8 +517,8 @@ final readonly class SetOperation extends NativeRuntime {
      * callback functions.
      * @since 1.0.0
      *
-     * @template TArray of array<array-key, mixed>
-     * @template TCompareArray of array<array-key, mixed>
+     * @template TArray of array<array-key, null|scalar>
+     * @template TCompareArray of array<array-key, null|scalar>
      *
      * @param TArray $array <p>
      * The array to compare from.
@@ -553,8 +553,8 @@ final readonly class SetOperation extends NativeRuntime {
      * callback functions.
      * @since 1.0.0
      *
-     * @template TArray of array<array-key, mixed>
-     * @template TCompareArray of array<array-key, mixed>
+     * @template TArray of array<array-key, null|scalar>
+     * @template TCompareArray of array<array-key, null|scalar>
      *
      * @param TArray $array <p>
      * The array to compare from.
