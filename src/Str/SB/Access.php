@@ -119,6 +119,7 @@ final readonly class Access extends NativeRuntime {
      */
     public static function firstCharacterFrom (string $characters, string $string):string|false {
 
+        /** @var ($string is empty ? '' : non-falsy-string)|false */
         return strpbrk($string, $characters);
 
     }
@@ -144,6 +145,7 @@ final readonly class Access extends NativeRuntime {
      */
     public static function lastCharacter (string $string, string $character, bool $before_needle = false):string|false {
 
+        /** @var ($string is empty ? '' : non-falsy-string)|false */
         return strrchr($string, $character, $before_needle);
 
     }
@@ -172,8 +174,11 @@ final readonly class Access extends NativeRuntime {
      */
     public static function firstOccurrence (string $string, string $find, bool $before_needle = false, bool $case_sensitive = true):string|false {
 
-        if ($case_sensitive) return strstr($string, $find, $before_needle);
+        if ($case_sensitive)
+            /** @var ($string is empty ? '' : non-falsy-string)|false */
+            return strstr($string, $find, $before_needle);
 
+        /** @var ($string is empty ? '' : non-falsy-string)|false */
         return stristr($string, $find, $before_needle);
 
     }
