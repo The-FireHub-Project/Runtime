@@ -19,7 +19,7 @@ use FireHub\Core\Exception\RuntimeException;
  * ### Represents a failure caused by an unsuccessful data compression operation
  * @since 1.0.0
  */
-final class CompressionException extends RuntimeException {
+class CompressionException extends RuntimeException {
 
     /**
      * @inheritDoc

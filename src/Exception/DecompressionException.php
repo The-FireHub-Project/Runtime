@@ -19,7 +19,7 @@ use FireHub\Core\Exception\RuntimeException;
  * ### Represents a failure caused by an unsuccessful data decompression operation
  * @since 1.0.0
  */
-final class DecompressionException extends RuntimeException {
+class DecompressionException extends RuntimeException {
 
     /**
      * @inheritDoc

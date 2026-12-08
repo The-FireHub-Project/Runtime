@@ -13,8 +13,6 @@
 
 namespace FireHub\Runtime\Exception;
 
-use FireHub\Core\Exception\Runtime\CompressionException;
-
 /**
  * ### Represents an unavailable data compression operation
  * @since 1.0.0

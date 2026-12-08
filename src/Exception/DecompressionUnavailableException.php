@@ -13,8 +13,6 @@
 
 namespace FireHub\Runtime\Exception;
 
-use FireHub\Core\Exception\Runtime\DecompressionException;
-
 /**
  * ### Represents an unavailable data decompression operation
  * @since 1.0.0
